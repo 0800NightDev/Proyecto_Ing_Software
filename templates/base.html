@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Barbería{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% if request.path.startswith('/admin') %}page-admin{% elif request.path.startswith('/payment') %}page-payment{% else %}page-home{% endif %}">
+    <header class="site-header">
+        <div class="brand-block">
+            <span class="brand-tag">Barbería</span>
+            
+        </div>
+        <div class="header-actions">
+            <nav>
+                {% if session.get('is_admin') and request.path.startswith('/admin') %}
+                    <a href="{{ url_for('admin_logout') }}" class="nav-link">Cerrar sesión</a>
+                {% else %}
+                    <a href="{{ url_for('home') }}" class="nav-link {% if request.path == '/' %}active{% endif %}">Reservas</a>
+                    <a href="{{ url_for('admin_login') }}" class="nav-link {% if request.path.startswith('/admin') %}active{% endif %}">Panel administración</a>
+                {% endif %}
+            </nav>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">🌙 Modo oscuro</button>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alerts">
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
