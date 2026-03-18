@@ -1,82 +1,71 @@
-# Sistema de Reservas para Barbería
+# 💈 Sistema de Reservas y Gestión Operativa
 
-Aplicación web para gestionar citas, pagos manuales y administración operativa de una barbería.
+> Una aplicación web integral diseñada para optimizar la gestión de citas, control de pagos manuales y la administración general de una barbería o negocio de servicios.
 
-## Funcionalidades principales
+Este proyecto se centra en ofrecer una experiencia de usuario fluida para los clientes y un panel de control robusto para los administradores, asegurando la integridad de los datos y un flujo operativo eficiente.
 
-- Reserva de citas por servicio, empleado, fecha y hora.
-- Validación de disponibilidad en tiempo real.
-- Flujo de pago manual con comprobante y estado `pending_payment`.
-- Panel administrativo para:
-  - gestionar empleados,
-  - gestionar servicios (nombre, duración, precio),
-  - aprobar/rechazar pagos,
-  - actualizar estado de citas,
-  - visualizar calendario y métricas.
-- Envío de correos de confirmación y recordatorio.
-- Tema claro/oscuro en interfaz.
+---
 
-## Tecnologías
+## ✨ Funcionalidades Principales
 
-- Backend: Python + Flask
-- ORM y base de datos: SQLAlchemy + SQLite
-- Scheduler: APScheduler
-- Seguridad de endpoints: Flask-Limiter
-- Frontend: Jinja2 + HTML + CSS + JavaScript
-- Visualización: FullCalendar + Chart.js
+### 👤 Para el Cliente
+* **Reservas Inteligentes:** Agendamiento de citas por servicio, profesional, fecha y hora.
+* **Disponibilidad en Tiempo Real:** Validación instantánea de horarios ocupados para evitar choques.
+* **Pasarela de Pago Manual:** Flujo de carga de comprobantes con asignación de estado `pending_payment`.
+* **Notificaciones Automatizadas:** Envío de correos electrónicos para confirmación y recordatorios de citas.
+* **Interfaz Adaptable:** Soporte nativo para tema Claro/Oscuro.
 
-## Estructura actual del proyecto
+### 🛡️ Para la Administración (Panel Admin)
+* **Gestión de Personal:** Alta, baja y modificación de empleados.
+* **Catálogo de Servicios:** Administración de nombres, duraciones y precios.
+* **Control Financiero:** Aprobación o rechazo de pagos reportados manualmente.
+* **Gestión de Citas:** Actualización manual de estados de reservaciones.
+* **Métricas y Visualización:** Calendario interactivo y gráficos de rendimiento.
+* **Sistema de Calificación:** Emisión de tokens únicos para evaluar el servicio de los empleados con rankings mensuales y vista pública de "Empleado del Mes".
+* **Tasa de Cambio Dinámica:** Consulta en tiempo real a la API oficial (`ve.dolarapi.com`) con memoria caché local para cálculo de precios.
+* **Envío de Correos Cifrado:** Integración nativa con la API v3.1 de **Mailjet**, abandonando servicios inseguros en texto plano.
 
-- `app.py`: rutas Flask, validaciones y flujo principal.
-- `base_datos.py`: modelos y reglas de negocio (citas, empleados, servicios, pagos).
-- `configuracion.py`: variables de entorno, límites y patrones de validación.
-- `servicio_correo.py`: envío SMTP de correos.
-- `servicio_recordatorios.py`: tarea periódica de recordatorios.
-- `barberia.db`: archivo SQLite.
-- `setup_windows.bat`: configuración inicial en Windows (venv + dependencias).
-- `run_windows.bat`: ejecución rápida en Windows.
-- `templates/`: vistas Jinja2.
-- `static/js/main.js`: lógica frontend.
-- `static/css/styles.css`: estilos globales.
+---
 
-## Plantillas (`templates/`)
+## 🛠️ Stack Tecnológico
 
-- `base.html`: layout base y navegación.
-- `inicio.html`: vista pública de reservas.
-- `pagina_pago.html`: carga de comprobante de pago.
-- `admin_ingreso.html`: login de administración.
-- `admin_panel.html`: dashboard administrativo.
+**Backend & Lógica**
+* **Framework:** Python + Flask (v3.1.0)
+* **Base de Datos & ORM:** SQLite + SQLAlchemy (v2.0.38)
+* **Tareas en Segundo Plano:** APScheduler (v3.10.4)
+* **Variables de Entorno:** python-dotenv (v1.0.1)
+* **Seguridad y Cifrado:** Flask-Limiter (v3.8.0) para endpoints y `werkzeug.security` (Hashes PBKDF2) para contraseñas de configuración.
 
-### 1) Configuración inicial 
+**Frontend & UI**
+* **Motor de Plantillas:** Jinja2
+* **Estructura y Estilos:** HTML5, CSS3, JavaScript (Vanilla)
+* **Librerías de Visualización:** FullCalendar (Agendas) + Chart.js (Métricas)
 
-Ejecuta `setup_windows.bat` para crear el entorno virtual e instalar dependencias.
+---
 
-Opciones para ejecutarlo:
+## 📂 Arquitectura del Proyecto
 
-- Doble clic sobre el archivo `setup_windows.bat`.
-- Desde terminal en la carpeta del proyecto:
-
-### 2) Ejecutar la aplicación
-
-Usa `run_windows.bat` o ejecutar app.py en vscode cada vez que quieras iniciar el sistema.
-
-Opciones para ejecutarlo:
-
-- Doble clic sobre el archivo `run_windows.bat`.
-- Desde terminal en la carpeta del proyecto.
-
-## Configuración (`.env`)
-
-Configura al menos:
-
-- `SECRET_KEY`
-- `ADMIN_PASSWORD`
-- `BCV_USD_RATE`
-- Variables SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`)
-- Variables de pago (`PAYMENT_RECEIVER_BANK`, `PAYMENT_RECEIVER_PHONE`, `PAYMENT_RECEIVER_ID`, `PAYMENT_RECEIVER_NAME`, `PAYMENT_REFERENCE_PREFIX`)
-
-## Notas importantes
-
-- Al iniciar desde cero, la base crea empleados y servicios iniciales automáticamente.
-- Para vaciar datos y comenzar limpio, elimina `barberia.db` y vuelve a ejecutar la app.
-- Los precios de servicios se gestionan desde el panel admin y se guardan en la tabla `services`.
+```text
+📦 Proyecto_Ing_Soft
+ ┣ 📂 static/               # Recursos estáticos
+ ┃ ┣ 📂 css/styles.css      # Hojas de estilo globales
+ ┃ ┗ 📂 js/main.js          # Lógica de interfaz en el cliente
+ ┣ 📂 templates/            # Vistas renderizadas por Jinja2
+ ┃ ┣ 📜 admin_ingreso.html  # Login de seguridad del administrador
+ ┃ ┣ 📜 admin_panel.html    # Dashboard de métricas, ranking y control
+ ┃ ┣ 📜 base.html           # Layout principal y navegación
+ ┃ ┣ 📜 calificar.html      # Interfaz de calificación (5 Estrellas) para el cliente
+ ┃ ┣ 📜 inicio.html         # Portal público de reservas y tarjetas de empleados
+ ┃ ┗ 📜 pagina_pago.html    # Interfaz de carga de comprobantes
+ ┣ 📜 .env.example          # Plantilla segura de variables de entorno
+ ┣ 📜 app.py                # Enrutamiento principal, validaciones y núcleo de Auth
+ ┣ 📜 base_datos.py         # Modelos SQLAlchemy y queries
+ ┣ 📜 changelog_17-mar_said.md # Registro detallado de parches y versiones
+ ┣ 📜 configuracion.py      # Adaptador de credenciales, límites y entorno
+ ┣ 📜 generate_hash.py      # Utilidad criptográfica generar claves (PBKDF2)
+ ┣ 📜 requirements.txt      # Dependencias y versiones del Proyecto
+ ┣ 📜 run_windows.bat       # Launcher rápido para Windows
+ ┣ 📜 servicio_correo.py    # Integración con API Mailjet V3.1 para Notificaciones
+ ┣ 📜 servicio_recordatorios.py # Tareas en cola automáticas (APScheduler)
+ ┗ 📜 setup_windows.bat     # Creador automático del entorno virtual para Windows
+```
